@@ -1,0 +1,27 @@
+# parallel-21
+network: repo
+track: a-speedway
+category: oval
+seed: 0
+device: cpu
+hidden_dimensions: [256, 256]
+layer_norm: false
+lr_actor: 0.0001
+lr_critic: 0.001
+gamma: 0.99
+tau: 0.001
+policy_delay: 2
+max_grad_norm: 3.0
+buffer_size: 1000000
+batch_size: 256
+warmup: 20000
+retain_expert_transitions: true
+action_repeat: 2
+steps: 400000
+eval_every: 10000
+exploration:
+  decay_simulator_steps: 150000
+  theta: 0.15
+  sigma: 0.2
+  brake_probability: 0.0
+  brake_noise_multiplier: 2.0
